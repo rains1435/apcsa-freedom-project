@@ -181,7 +181,112 @@ https://github.com/user-attachments/assets/4853ac6d-73f6-4ba7-916f-2d0e798b0bca
 
 ---
 
-### X/X/XX
+### 11/29/26
+
+- I learned how to make a scoreboard and different scenes such as the winning screen and the play again screen!
+- Sources:
+  - [Scenes](https://docs.phaser.io/phaser/concepts/scenes) | [ScenePlugin](https://docs.phaser.io/api-documentation/class/scenes-sceneplugin) | [Time](https://docs.phaser.io/phaser/concepts/time) | [Clock](https://docs.phaser.io/api-documentation/class/time-clock) | [OnScreenText](https://docs.phaser.io/phaser/concepts/gameobjects/text) 
+- What I've learned:
+  - A **Scene** is like one screen/section of a game. For example, the starting screen, the gameplay/match, or a retry screen. There's no limit to how much you can have and each one needs its own unique name (we call that a key).
+  - To move from the current scene to another scene, it can be done with one line of code: `this.scene.start('Win')`. This code shuts down the current scene and starts the one called `Win`.
+  - Let's say you want to pass information to the next scene... well you can do it in the same line of code as the previous one as so: `this.scene.start('Win', {winner: 1})`, and the next scene gets the information in a function called `init(data)`. That's how the win scene will know who won the match basically.
+  - Also to prevent keeping old scores from previous matches during rematches, go to the first `init()` function and inside it, set it to zero (shown in the code segment below) for both players.
+  - To create the scoreboard visually, you just need to do this: `this.add.text(x, y, 'words i guess?', { fontSize: '48px' })` and can be changed later with `setText('1 - 0')`. Just remember not to update every frame; only when point is scored.
+  - Players need to catch their breath after each point before the next serve soooooo I decided to be generous and included a `delayedCall`. Yeah it's basically cooldown and maybe also be used when I make my diving feature (you will see the delayedCall code in the code segment below!)
+
+**TINKERING TIME!!!**
+
+``` js
+class MatchScene extends Phaser.Scene {
+    constructor(){super('Match');} //this scene's name is "Match"
+
+    init() { //runs every time this screen starts
+        //reset the scores here, not at the top
+        this.p1Score = 0;
+        this.p2Score = 0;
+        //true during the short pause/break after a point before the next serve
+        this.waiting = false;
+    }
+
+    create() {
+        this.scoreText = this.add.text(330, 50, '0 - 0', { fontSize: '48px' }); //the scoreboard
+        this.keys = this.input.keyboard.addKeys('ONE,TWO'); //the 1 and 2 keys; only for today's experiment
+    }
+
+    update() {
+        if(this.waiting){
+            return; //essentially ignores key presses 1 and 2 during the short break/pause
+        }
+
+        if(Phaser.Input.Keyboard.JustDown(this.keys.ONE)){
+            this.pointFor(1); //that "1" will be transported to the pointFor(player) method below this update; same with the code below this one but it's with "2"
+        }
+
+        if(Phaser.Input.Keyboard.JustDown(this.keys.TWO)){
+            this.pointFor(2);
+        }
+    }
+
+    pointFor(player) {
+        if (player === 1) {
+            this.p1Score++; //+1 point to player 1
+        } else {
+            this.p2Score++; //+1 point to player 2
+        }
+        this.scoreText.setText(this.p1Score + ' - ' + this.p2Score); //updates the scoreboard
+        this.waiting = true; //freezes scoring for a moment
+
+        if (this.p1Score === 3 || this.p2Score === 3) { //first to 3 wins
+            this.time.delayedCall(1500, () => {
+                this.scene.start("Win", { winner: player });
+            });
+        } else {
+            this.time.delayedCall(1500, () => {
+                this.waiting = false; //serve again after 1.5 seconds pause (there's no serve YET)
+            });
+        }
+    }
+}
+
+class WinScene extends Phaser.Scene {
+    constructor(){super('Win');}
+
+    init(data){this.winner = data.winner;} //receives the note on who won from the Match scene
+
+    create() {
+      // In the video below, you will see this amazingly typed out text after one of the player gets 3 points
+        this.add.text(250, 250, 'Player ' + this.winner + ' wins!', { fontSize: '48px' });
+        this.add.text(250, 330, 'Press SPACE to play again', { fontSize: '24px' });
+        this.space = this.input.keyboard.addKey('SPACE');
+    }
+
+    update() {
+        if (Phaser.Input.Keyboard.JustDown(this.space)){
+            this.scene.start('Match'); //back to the match (play again!)
+        }
+    }
+}
+
+//this has to be at the bottom because it wouldn't work if it were above the scenes at the top
+var config = { 
+    type: Phaser.AUTO,
+    scale: {
+        mode: Phaser.Scale.FIT,
+        parent: 'game-container',
+        width: 800,
+        height: 600,
+    },
+    physics: { 
+        default: 'arcade', 
+        arcade: { gravity: { y: 900 }, debug: true } 
+    },
+    scene: [MatchScene, WinScene] // only new addition which is replacing the preload, create, and update with the scene names in brackets
+};
+```
+
+**RESULT:**
+
+https://github.com/user-attachments/assets/57966c9b-1d9b-4c5c-8428-728e4641996a
 
 <!-- 
 * Links you used today (websites, videos, etc)
