@@ -288,6 +288,66 @@ var config = {
 
 https://github.com/user-attachments/assets/57966c9b-1d9b-4c5c-8428-728e4641996a
 
+---
+
+### 12/5/26
+- I think this learning session will be important because I will be adding the Charging or turning hold time into power!
+
+- Sources:
+    - [Math](https://docs.phaser.io/phaser/concepts/math) | [Phaser.Math](https://docs.phaser.io/api-documentation/namespace/math) | [Arcade Physics Velocity](https://docs.phaser.io/api-documentation/namespace/physics-arcade-components-velocity) | [Key](https://docs.phaser.io/api-documentation/class/input-keyboard-key)
+
+- Information Time
+    - Turn hold time into power (0 second to 1 second). Use `Phaser.Math.Percent(held, 0, 1000)` and this code basically means if you hold down for 500 miliseconds, it gives 0.5, which means 50% power. It's like a railgun
+    - POWER LIMITERR -> use `Phaser.Math.Clamp(value, min, max)` which forces a number to stay between the min/max. Without it, you can hold down S for million of years and then release a blackhole amount of energy.
+    - `Phaser.Math.FromPercent(power, weakest, strongest)` gives the 0 to 1 power system and two limits, and it returns the matching speed. Cool right?
+    - Hitting ball equals setting the ball's velocity like this `ball.body.setVelocity(x,-y)`. Remember going up means the value of y has to be negative (doesn't apply for x).
+
+**TINKERING TIME!!!**
+
+``` js
+// game settings below should be outside a function
+const CONFIG = {
+    maxCharge: 1000, //holding S this long (milliseconds) counts as 100% power
+    minUp: 350, //weakest upward speed
+    maxUp: 800, //strongest upward speed
+    overNetPower: 0.6, //you need at least 60% power to send it over the net; this means it will add a sideways velocity instead of always going upwards for the ball
+    sideSpeed: 450, //sideways speed when going over the net; only if it is 60% power or more
+    reach: 80 //how close the ball must be to be hit
+};
+
+//in create()
+
+// HITTING Action (WORKS)
+if (Phaser.Input.Keyboard.JustUp(this.p1.S)) { // Run when S is released
+    const held = this.p1.S.duration;
+    const dist = Phaser.Math.Distance.Between(player.x, player.y, ball.x, ball.y);
+
+    // Check if the ball is within reach
+    if (dist < CONFIG.reach) {
+        const power = Phaser.Math.Clamp(Phaser.Math.Percent(held, 0, CONFIG.maxCharge), 0, 1);
+        const up = Phaser.Math.FromPercent(power, CONFIG.minUp, CONFIG.maxUp);
+
+        // Add sideways speed only if the hit is strong enough
+        let side = 0;
+        if (power >= CONFIG.overNetPower) {
+            side = CONFIG.sideSpeed;
+        }
+
+        // Launch the ball (negative Y means up)
+        ball.body.setVelocity(side, -up);
+        console.log("HIT! power", power.toFixed(2), "up", Math.round(up), "side", side);
+    } else {
+        console.log("miss");
+    }
+}
+
+//REMINDER: THE BALL ONLY HAS A SET DIRECTION OF MOTION MEANING IT CAN ONLY GO UP AND TO THE RIGHT FOR NOW.
+```
+
+**RESULT:**
+
+https://github.com/user-attachments/assets/ad712088-9227-457c-8b2a-79e9bd28e056
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
