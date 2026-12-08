@@ -348,6 +348,74 @@ if (Phaser.Input.Keyboard.JustUp(this.p1.S)) { // Run when S is released
 
 https://github.com/user-attachments/assets/ad712088-9227-457c-8b2a-79e9bd28e056
 
+---
+
+### 12/7/26
+
+- To start a volleyball rally, you need one side to serve the ball. That's what I am going to do today: SERVICE!!!
+
+- Source
+    - [reset](https://docs.phaser.io/api-documentation/class/physics-arcade-body#reset) | [setAllowGravity](https://docs.phaser.io/api-documentation/class/physics-arcade-body#setallowgravity) | [delayedCall](https://docs.phaser.io/phaser/concepts/time)
+
+- 3 Ideas
+    - When a side scores a point, the ball is most likely flying around or maybe it's not but our priority is to stop the ball and set up the next serve. Thus we will use `reset(x,y)` or specifically, `ball.body.reset(x,y)`. The code will put the ball at a set location and also stops the ball's motion.
+    - After the reset, the following will happen:
+        - The ball is placed right above the server's head
+        - The ball will hover with no gravity in the air so that both players will have time to prepare (`setAllowGravity(false)`)
+        - Then when both players are in position, gravity will be turned back (`setAllowGravity(true)`) so that the server can launch it over to start the rally.
+    - Create a variable that only ever holds the numbers 1 and 2. This is because we are going to keep track of who is going to serve. Whoever wins is going to serve for the next round (`this.server`)
+
+**TINKERING TIME!!!**
+
+``` js
+// this is its own function
+serve() {
+    let x;
+    if (this.server === 1) {
+        x = 200; //Player 1 serves from the left
+    } else {
+        x = 800; //Player 2 serves from the right
+    }
+
+    this.ball.body.reset(x, 250); //put the ball there and stop all movement
+    this.ball.body.setAllowGravity(false); //let it hover while we wait
+
+    this.time.delayedCall(1000, function() { //after 1 second...
+        this.ball.body.setAllowGravity(true); //gravity back on
+
+        let dir;
+        if (this.server === 1) {
+            dir = 1; //1 = toward the right
+        } else {
+            dir = -1; //-1 = toward the left
+        }
+
+        this.ball.body.setVelocity(dir * 250, -500); //a gentle toss toward the other side
+    }, [], this);
+}
+
+// in create()
+this.server = 1;
+this.serve();
+
+// in the the pointFor(player) function
+this.server = player; //the player who just won the point serves next
+this.time.delayedCall(1500, function() {
+    this.waiting = false; //unfreezes scoring after 1.5 seconds pause
+    this.serve(); //short pause, then serve <--- add this
+}, [], this);
+
+//NOTE: UNFORNATELY, FOR NOW, THERE ISN'T PLAYER CONTACT SERVING, IT'S AUTOMATIC SERVING
+```
+
+**RESULT:**
+
+https://github.com/user-attachments/assets/3fdada44-4863-4842-b82f-994dd4ec2133
+
+---
+
+### 
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc

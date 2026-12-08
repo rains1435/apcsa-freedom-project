@@ -39,27 +39,174 @@
         <!-- <script src="script.js"></script> -->
         <script>
             // JS
-            var config = {
-                type: Phaser.AUTO,
-                scale: {
-                    mode: Phaser.Scale.FIT,
-                    parent: 'game-container',
-                    width: 1000,
-                    height: 600,
-                },
-                physics: { 
-                    default: 'arcade', 
-                    arcade: { gravity: { y: 900 }, debug: true } 
-                },
-                scene: {
-                    preload: preload,
-                    create: create,
-                    update: update
-                }
-            };
+            // var config = {
+            //     type: Phaser.AUTO,
+            //     scale: {
+            //         mode: Phaser.Scale.FIT,
+            //         parent: 'game-container',
+            //         width: 1000,
+            //         height: 600,
+            //     },
+            //     physics: { 
+            //         default: 'arcade', 
+            //         arcade: { gravity: { y: 900 }, debug: true } 
+            //     },
+            //     scene: {
+            //         preload: preload,
+            //         create: create,
+            //         update: update
+            //     }
+            // };
 
-            const game = new Phaser.Game(config);
+            // const game = new Phaser.Game(config);
 
+            // // game's adjustable settings
+            // const CONFIG = {
+            //     maxCharge: 1000, //holding S this long (milliseconds) counts as 100% power
+            //     minUp: 350, //weakest upward speed
+            //     maxUp: 800, //strongest upward speed
+            //     overNetPower: 0.6, //you need at least 60% power to send it over the net
+            //     sideSpeed: 450, //sideways speed when going over the net
+            //     reach: 80 //how close the ball must be to be hit
+            // };
+
+            // function preload ()
+            // {
+            //     this.load.image('sky', 'assets/sky.png');
+            // }
+
+            // function create () {
+            //     let sky = this.add.image(500, 300, 'sky');
+            //     sky.setDisplaySize(1000, 600);
+                
+            //     // the ball physics
+            //     ball = this.add.rectangle(400, 300, 30, 30, 0xffffff);
+            //     this.physics.add.existing(ball);
+            //     ball.body.setBounce(0.7).setCollideWorldBounds(true); 
+            //     ball.body.setGravityY(-600); // lower gravity than player (floatier and slower drop) 900 - 600 = 300 downward
+                
+            //     // the player physics (feels full effect of gravity of 900 downward)
+            //     player = this.add.rectangle(300, 100, 40, 40, 0xff4444);
+            //     this.physics.add.existing(player);
+            //     player.body.setCollideWorldBounds(true);
+
+            //     this.p1 = this.input.keyboard.addKeys('W,A,S,D'); // Player 1's keys
+            //     this.p1dive = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT); // Player 1's dive key
+            //     this.p2 = this.input.keyboard.createCursorKeys(); // Player 2's arrow keys
+            //     this.p2dive = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.FORWARD_SLASH);  // Player 2's dive key (/)
+
+            //     // net
+            //     net = this.add.rectangle(400, 600, 10, 175, 0xffffff); // a thin white tall rectangle net
+            //     this.physics.add.existing(net, true); // give it physics; "true" means static (never moves)
+            //     this.physics.add.collider(ball, net); // ball bounces off the net
+            //     this.physics.add.collider(player, net); // the player can't walk through the net
+                
+            //     // this.physics.add.overlap(ball, player, contactCheck);
+            //     // function contactCheck() {
+            //     //     console.log('ball is touching the player');
+            //     // } -> same as the one below but the one below is more efficient
+
+            //     this.physics.add.overlap(ball, player, () => {
+            //         console.log('ball is touching the player'); // checks if the ball and the player overlapped
+            //     });
+            // }
+            
+            // function update () {
+            //     const body = player.body; 
+
+            //     // player one's horizontal movement
+            //     if (this.p1.A.isDown) {
+            //         body.setVelocityX(-250); // A held = move left
+            //     } else if (this.p1.D.isDown) {
+            //         body.setVelocityX(250); // D held = move right
+            //     } else {
+            //         body.setVelocityX(0); // otherwise, don't move
+            //     }
+            //     // player one's jumping movement
+            //     if (Phaser.Input.Keyboard.JustDown(this.p1.W) && body.onFloor()) {
+            //         body.setVelocityY(-500);   // W just pressed AND player is on the ground = jump up
+            //     }
+            //     // player one's charging (TESTING in console log)
+            //     // if (this.p1.S.isDown) {
+            //     //     console.log('charging', this.p1.S.getDuration(), 'ms');
+            //     // } 
+            //     // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {
+            //     //     console.log('released after', this.p1.S.duration, 'ms');
+            //     // }
+
+            //     // BOTH players' diving (TESTING in console log)
+            //     if (Phaser.Input.Keyboard.JustDown(this.p1dive)) {
+            //         console.log('Player 1 dive key pressed');
+            //     } 
+            //     if (Phaser.Input.Keyboard.JustDown(this.p2dive)) {
+            //         console.log('Player 2 dive key pressed');
+            //     } 
+
+            //     //ball and player interaction:
+
+            //     // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {
+            //     //     const dist = Phaser.Math.Distance.Between(player.x, player.y, ball.x, ball.y);
+
+            //     //     if (dist < 80) {
+            //     //         console.log("HIT", dist);
+            //     //     } else {
+            //     //         console.log("miss", dist);
+            //     //     }
+            //     // } -> same as the one below but the one below is more efficient
+
+            //     // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {          
+            //     //     const dist = Phaser.Math.Distance.Between(player.x, player.y, ball.x, ball.y);
+            //     //     console.log(dist < 80 ? 'HIT' : 'MISS', dist); 
+            //     //     // checks if the center of the player and the ball's distance is less than 80. if it is, then console log 'HIT', otherwise, false = 'MISS'. The ",dist" is just to include the distance at which it is checked (for example: HIT 67.34743 or MISS 88.84323)
+            //     //     // dist < 80 ? 'HIT' : 'MISS', dist = is distance less than 80? if it is, then print into the console 'HIT' alongside its distance. If it isn't, then print into the console 'MISS' alongside its distance.
+            //     // }
+
+            //     // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {
+            //     //     const nearby = this.physics.overlapCirc(player.x, player.y, 80);
+
+            //     //     if (nearby.includes(ball.body)) {
+            //     //         console.log("HIT (for circle check)");
+            //     //     } else {
+            //     //         console.log("MISS (for circle check)");
+            //     //     }
+            //     // } -> same as the one below but the one below is more efficient
+
+
+            //     // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {
+            //     //     const nearby = this.physics.overlapCirc(player.x, player.y, 40);
+            //     //     console.log(nearby.includes(ball.body) ? 'HIT (for circle check)' : 'miss (for circle check)'); 
+            //     //     // when player lets go of 'S' key, phaser will draw an invisible circle around the character and scan nearby if the ball is touching it. If it is, prints 'HIT (for circle check)'. If it isn't, prints 'miss (for circle check)'
+            //     // }
+
+            //     // the HITTING
+            //     if (Phaser.Input.Keyboard.JustUp(this.p1.S)) { // Run when S is released
+            //         const held = this.p1.S.duration;
+            //         const dist = Phaser.Math.Distance.Between(player.x, player.y, ball.x, ball.y);
+
+            //         // Check if the ball is within reach
+            //         if (dist < CONFIG.reach) {
+            //             const power = Phaser.Math.Clamp(Phaser.Math.Percent(held, 0, CONFIG.maxCharge), 0, 1);
+            //             const up = Phaser.Math.FromPercent(power, CONFIG.minUp, CONFIG.maxUp);
+
+            //             // Add sideways speed only if the hit is strong enough
+            //             let side = 0;
+            //             if (power >= CONFIG.overNetPower) {
+            //                 side = CONFIG.sideSpeed;
+            //             }
+
+            //             // Launch the ball (negative Y means up)
+            //             ball.body.setVelocity(side, -up);
+            //             console.log("HIT! power", power.toFixed(2), "up", Math.round(up), "side", side);
+            //         } else {
+            //             console.log("miss");
+            //         }
+            //     }
+            // }
+
+        
+
+        // learning log 4: scenes and score
+        
             // game's adjustable settings
             const CONFIG = {
                 maxCharge: 1000, //holding S this long (milliseconds) counts as 100% power
@@ -70,142 +217,217 @@
                 reach: 80 //how close the ball must be to be hit
             };
 
-            function preload ()
-            {
-                this.load.image('sky', 'assets/sky.png');
-            }
-
-            function create () {
-                let sky = this.add.image(500, 300, 'sky');
-                sky.setDisplaySize(1000, 600);
-                
-                // the ball physics
-                ball = this.add.rectangle(400, 300, 30, 30, 0xffffff);
-                this.physics.add.existing(ball);
-                ball.body.setBounce(0.7).setCollideWorldBounds(true); 
-                ball.body.setGravityY(-600); // lower gravity than player (floatier and slower drop) 900 - 600 = 300 downward
-                
-                // the player physics (feels full effect of gravity of 900 downward)
-                player = this.add.rectangle(300, 100, 40, 40, 0xff4444);
-                this.physics.add.existing(player);
-                player.body.setCollideWorldBounds(true);
-
-                this.p1 = this.input.keyboard.addKeys('W,A,S,D'); // Player 1's keys
-                this.p1dive = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT); // Player 1's dive key
-                this.p2 = this.input.keyboard.createCursorKeys(); // Player 2's arrow keys
-                this.p2dive = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.FORWARD_SLASH);  // Player 2's dive key (/)
-
-                // net
-                net = this.add.rectangle(400, 600, 10, 175, 0xffffff); // a thin white tall rectangle net
-                this.physics.add.existing(net, true); // give it physics; "true" means static (never moves)
-                this.physics.add.collider(ball, net); // ball bounces off the net
-                this.physics.add.collider(player, net); // the player can't walk through the net
-                
-                // this.physics.add.overlap(ball, player, contactCheck);
-                // function contactCheck() {
-                //     console.log('ball is touching the player');
-                // } -> same as the one below but the one below is more efficient
-
-                this.physics.add.overlap(ball, player, () => {
-                    console.log('ball is touching the player'); // checks if the ball and the player overlapped
-                });
-            }
-            
-            function update () {
-                const body = player.body; 
-
-                // player one's horizontal movement
-                if (this.p1.A.isDown) {
-                    body.setVelocityX(-250); // A held = move left
-                } else if (this.p1.D.isDown) {
-                    body.setVelocityX(250); // D held = move right
-                } else {
-                    body.setVelocityX(0); // otherwise, don't move
+            class MatchScene extends Phaser.Scene {
+                constructor() {
+                    super('Match'); //this scene's name is "Match"
                 }
-                // player one's jumping movement
-                if (Phaser.Input.Keyboard.JustDown(this.p1.W) && body.onFloor()) {
-                    body.setVelocityY(-500);   // W just pressed AND player is on the ground = jump up
+
+                init() { //runs every time this screen starts
+                    //reset the scores here, not at the top
+                    this.p1Score = 0;
+                    this.p2Score = 0;
+                    //true during the short pause/break after a point before the next serve
+                    this.waiting = false;
                 }
-                // player one's charging (TESTING in console log)
-                // if (this.p1.S.isDown) {
-                //     console.log('charging', this.p1.S.getDuration(), 'ms');
-                // } 
-                // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {
-                //     console.log('released after', this.p1.S.duration, 'ms');
-                // }
 
-                // BOTH players' diving (TESTING in console log)
-                if (Phaser.Input.Keyboard.JustDown(this.p1dive)) {
-                    console.log('Player 1 dive key pressed');
-                } 
-                if (Phaser.Input.Keyboard.JustDown(this.p2dive)) {
-                    console.log('Player 2 dive key pressed');
-                } 
+                preload() {
+                    this.load.image('sky', 'assets/sky.png');
+                }
 
-                //ball and player interaction:
+                create() {
+                    let sky = this.add.image(500, 300, 'sky');
+                    sky.setDisplaySize(1000, 600);
 
-                // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {
-                //     const dist = Phaser.Math.Distance.Between(player.x, player.y, ball.x, ball.y);
+                    //the ball physics
+                    this.ball = this.add.rectangle(400, 300, 30, 30, 0xffffff);
+                    this.physics.add.existing(this.ball);
+                    this.ball.body.setBounce(0.7).setCollideWorldBounds(true);
+                    this.ball.body.setGravityY(-600); //lower gravity than player (floatier and slower drop) 900 - 600 = 300 downward
 
-                //     if (dist < 80) {
-                //         console.log("HIT", dist);
-                //     } else {
-                //         console.log("miss", dist);
-                //     }
-                // } -> same as the one below but the one below is more efficient
+                    //the player physics (feels full effect of gravity of 900 downward)
+                    this.player = this.add.rectangle(300, 100, 40, 40, 0xff4444);
+                    this.physics.add.existing(this.player);
+                    this.player.body.setCollideWorldBounds(true);
 
-                // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {          
-                //     const dist = Phaser.Math.Distance.Between(player.x, player.y, ball.x, ball.y);
-                //     console.log(dist < 80 ? 'HIT' : 'MISS', dist); 
-                //     // checks if the center of the player and the ball's distance is less than 80. if it is, then console log 'HIT', otherwise, false = 'MISS'. The ",dist" is just to include the distance at which it is checked (for example: HIT 67.34743 or MISS 88.84323)
-                //     // dist < 80 ? 'HIT' : 'MISS', dist = is distance less than 80? if it is, then print into the console 'HIT' alongside its distance. If it isn't, then print into the console 'MISS' alongside its distance.
-                // }
+                    this.p1 = this.input.keyboard.addKeys('W,A,S,D'); //Player 1's keys
+                    this.p1dive = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT); //Player 1's dive key
+                    this.p2 = this.input.keyboard.createCursorKeys(); //Player 2's arrow keys
+                    this.p2dive = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.FORWARD_SLASH); //Player 2's dive key (/)
 
-                // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {
-                //     const nearby = this.physics.overlapCirc(player.x, player.y, 80);
+                    //net
+                    this.net = this.add.rectangle(500, 600, 10, 175, 0xffffff); //a thin white tall rectangle net
+                    this.physics.add.existing(this.net, true); //give it physics; "true" means static (never moves)
+                    this.physics.add.collider(this.ball, this.net); //ball bounces off the net
+                    this.physics.add.collider(this.player, this.net); //the player can't walk through the net
 
-                //     if (nearby.includes(ball.body)) {
-                //         console.log("HIT (for circle check)");
-                //     } else {
-                //         console.log("MISS (for circle check)");
-                //     }
-                // } -> same as the one below but the one below is more efficient
+                    this.physics.add.overlap(this.ball, this.player, function() {
+                        console.log('ball is touching the player'); //checks if the ball and the player overlapped
+                    });
 
+                    this.scoreText = this.add.text(430, 50, '0 - 0', { fontSize: '48px' }); //the scoreboard
+                    this.keys = this.input.keyboard.addKeys('ONE,TWO'); //the 1 and 2 keys; only for today's experiment
 
-                // if (Phaser.Input.Keyboard.JustUp(this.p1.S)) {
-                //     const nearby = this.physics.overlapCirc(player.x, player.y, 40);
-                //     console.log(nearby.includes(ball.body) ? 'HIT (for circle check)' : 'miss (for circle check)'); 
-                //     // when player lets go of 'S' key, phaser will draw an invisible circle around the character and scan nearby if the ball is touching it. If it is, prints 'HIT (for circle check)'. If it isn't, prints 'miss (for circle check)'
-                // }
+                    //server variable (serving the ball)
+                    this.server = 1;
+                    this.serve();
+                }
 
-                // the HITTING
-                if (Phaser.Input.Keyboard.JustUp(this.p1.S)) { // Run when S is released
-                    const held = this.p1.S.duration;
-                    const dist = Phaser.Math.Distance.Between(player.x, player.y, ball.x, ball.y);
+                update() {
+                    const body = this.player.body;
 
-                    // Check if the ball is within reach
-                    if (dist < CONFIG.reach) {
-                        const power = Phaser.Math.Clamp(Phaser.Math.Percent(held, 0, CONFIG.maxCharge), 0, 1);
-                        const up = Phaser.Math.FromPercent(power, CONFIG.minUp, CONFIG.maxUp);
+                    //player one's horizontal movement
+                    if (this.p1.A.isDown) {
+                        body.setVelocityX(-250); //A held = move left
+                    } else if (this.p1.D.isDown) {
+                        body.setVelocityX(250); //D held = move right
+                    } else {
+                        body.setVelocityX(0); //otherwise, don't move
+                    }
 
-                        // Add sideways speed only if the hit is strong enough
-                        let side = 0;
-                        if (power >= CONFIG.overNetPower) {
-                            side = CONFIG.sideSpeed;
+                    //player one's jumping movement
+                    if (Phaser.Input.Keyboard.JustDown(this.p1.W) && body.onFloor()) {
+                        body.setVelocityY(-500); //W just pressed AND player is on the ground = jump up
+                    }
+
+                    //BOTH players' diving (TESTING in console log)
+                    if (Phaser.Input.Keyboard.JustDown(this.p1dive)) {
+                        console.log('Player 1 dive key pressed');
+                    }
+                    if (Phaser.Input.Keyboard.JustDown(this.p2dive)) {
+                        console.log('Player 2 dive key pressed');
+                    }
+
+                    //the HITTING
+                    if (Phaser.Input.Keyboard.JustUp(this.p1.S)) { //Run when S is released
+                        const held = this.p1.S.duration;
+                        const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, this.ball.x, this.ball.y);
+
+                        //Check if the ball is within reach
+                        if (dist < CONFIG.reach) {
+                            const power = Phaser.Math.Clamp(Phaser.Math.Percent(held, 0, CONFIG.maxCharge), 0, 1);
+                            const up = Phaser.Math.FromPercent(power, CONFIG.minUp, CONFIG.maxUp);
+
+                            //Add sideways speed only if the hit is strong enough
+                            let side = 0;
+                            if (power >= CONFIG.overNetPower) {
+                                side = CONFIG.sideSpeed;
+                            }
+
+                            //Launch the ball (negative Y means up)
+                            this.ball.body.setVelocity(side, -up);
+                            console.log("HIT! power", power.toFixed(2), "up", Math.round(up), "side", side);
+                        } else {
+                            console.log("miss");
+                        }
+                    }
+
+                    if (this.waiting) {
+                        return; //essentially ignores key presses 1 and 2 during the short break/pause
+                    }
+
+                    if (Phaser.Input.Keyboard.JustDown(this.keys.ONE)) {
+                        this.pointFor(1); //that "1" will be transported to the pointFor(player) method below this update
+                    }
+
+                    if (Phaser.Input.Keyboard.JustDown(this.keys.TWO)) {
+                        this.pointFor(2);
+                    }
+                }
+
+                serve() {
+                    let x;
+                    if (this.server === 1) {
+                        x = 200; //Player 1 serves from the left
+                    } else {
+                        x = 800; //Player 2 serves from the right
+                    }
+
+                    this.ball.body.reset(x, 250); //put the ball there and stop all movement
+                    this.ball.body.setAllowGravity(false); //let it hover while we wait
+
+                    this.time.delayedCall(1000, function() { //after 1 second...
+                        this.ball.body.setAllowGravity(true); //gravity back on
+
+                        let dir;
+                        if (this.server === 1) {
+                            dir = 1; //1 = toward the right
+                        } else {
+                            dir = -1; //-1 = toward the left
                         }
 
-                        // Launch the ball (negative Y means up)
-                        ball.body.setVelocity(side, -up);
-                        console.log("HIT! power", power.toFixed(2), "up", Math.round(up), "side", side);
+                        this.ball.body.setVelocity(dir * 250, -500); //a gentle toss toward the other side
+                    }, [], this);
+                }
+
+                pointFor(player) {
+                    if (player === 1) {
+                        this.p1Score++; //+1 point to player 1
                     } else {
-                        console.log("miss");
+                        this.p2Score++; //+1 point to player 2
+                    }
+                    this.scoreText.setText(this.p1Score + ' - ' + this.p2Score); //updates the scoreboard
+                    this.waiting = true; //freezes scoring for a moment
+
+                    if (this.p1Score === 3 || this.p2Score === 3) { //first to 3 wins
+                        this.time.delayedCall(1500, function() {
+                            this.scene.start("Win", { winner: player });
+                        }, [], this);
+                    } else {
+                        this.server = player; //the player who just won the point serves next
+                        this.time.delayedCall(1500, function() {
+                            this.waiting = false; //unfreezes scoring after 1.5 seconds pause
+                            this.serve(); //short pause, then serve
+                        }, [], this);
                     }
                 }
             }
 
-        
+            class WinScene extends Phaser.Scene {
+                constructor() {
+                    super('Win');
+                }
 
-        // learning log 4: scenes and score
+                init(data) {
+                    this.winner = data.winner; //receives the information from the Match scene
+                }
+
+                create() {
+                    this.add.text(350, 250, 'Player ' + this.winner + ' wins!', { fontSize: '48px' });
+                    this.add.text(350, 330, 'Press SPACE to play again', { fontSize: '24px' });
+                    this.space = this.input.keyboard.addKey('SPACE');
+                }
+
+                update() {
+                    if (Phaser.Input.Keyboard.JustDown(this.space)) {
+                        this.scene.start('Match'); //back to the match
+                    }
+                }
+            }
+
+            var config = {
+                type: Phaser.AUTO,
+                scale: {
+                    mode: Phaser.Scale.FIT,
+                    parent: 'game-container',
+                    width: 1000,
+                    height: 600,
+                },
+                physics: {
+                    default: 'arcade',
+                    arcade: { gravity: { y: 900 }, debug: true }
+                },
+                scene: [MatchScene, WinScene]
+            };
+
+            const game = new Phaser.Game(config);
+
+
+
+
+
+
+
+
             // class MatchScene extends Phaser.Scene {
             //     constructor(){super('Match');} //this scene's name is "Match"
 
